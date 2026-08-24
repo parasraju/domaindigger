@@ -18,7 +18,7 @@
 
 ---
 
-## 📦 Install
+##  Install
 
 ```bash
 pip install rich requests dnspython pyfiglet
@@ -29,7 +29,7 @@ cd domaindigger
 pip install .
 ```
 
-## 🚀 Usage
+##  Usage
 
 ```bash
 domaindigger hackerone.com
@@ -39,12 +39,12 @@ domaindigger hackerone.com
 
 | Flag | Description |
 |---|---|
-| `-p` | 🌐 Probe HTTP/HTTPS and show status codes |
-| `-d` | 🔄 Enable DNS brute-force |
-| `-w <file>` | 📂 Custom wordlist (implies `-d`) |
-| `-t <n>` | ⚡ Threads (default: 20) |
-| `-o <file>` | 💾 Save results (.json / .csv / .txt) |
-| `-f <fmt>` | 📄 Force format: json, csv, txt |
+| `-p` |  Probe HTTP/HTTPS and show status codes |
+| `-d` |  Enable DNS brute-force |
+| `-w <file>` |  Custom wordlist (implies `-d`) |
+| `-t <n>` |     Threads (default: 20) |
+| `-o <file>` |  Save results (.json / .csv / .txt) |
+| `-f <fmt>` |   Force format: json, csv, txt |
 
 ### Examples
 
@@ -64,14 +64,6 @@ domaindigger example.com -d
 # custom wordlist, 50 threads
 domaindigger example.com -w big.txt -t 50 
 ```
-
-## 🔍 Sources
-
-| Source | Type | Key Required |
-|---|---|---|
-| [crt.sh](https://crt.sh) | Certificate Transparency | ❌ |
-| [URLScan.io](https://urlscan.io) | Web Crawler | ❌ |
-| [HackerTarget](https://hackertarget.com) | DNS Enumeration | ❌ |
 
 ## 📄 License
 
