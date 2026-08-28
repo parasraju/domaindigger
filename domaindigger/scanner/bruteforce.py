@@ -1,4 +1,5 @@
 import uuid
+
 from domaindigger.utils.resolver import Resolver
 
 
@@ -18,7 +19,7 @@ def brute_force(
     results = []
     for i, fqdn in enumerate(fqdns):
         if on_progress:
-            on_progress(i + 1, len(fqdns))
+            on_progress(i + 1)
         ips = batch.get(fqdn)
         if ips:
             if wildcard_set and any(ip in wildcard_set for ip in ips):

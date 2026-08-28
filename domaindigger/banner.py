@@ -1,12 +1,11 @@
 import pyfiglet
-from rich.console import Console
-from rich.text import Text
 from rich.style import Style
+from rich.text import Text
+
+from domaindigger.console import console
 
 GREEN = Style(color="#39FF14", bold=True)
 CYAN = Style(color="cyan", italic=True)
-
-console = Console()
 
 
 def show_banner():

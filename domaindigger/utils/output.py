@@ -1,13 +1,12 @@
-import json
 import csv
-from typing import Optional
+import json
+
 from rich.table import Table
-from rich.console import Console
 
-console = Console()
+from domaindigger.console import console
 
 
-def _status_tag(code: Optional[int]) -> str:
+def _status_tag(code: int | None) -> str:
     if code is None:
         return "[dim]---[/]"
     if 200 <= code < 300:
@@ -43,7 +42,7 @@ def print_results(results: list[dict]):
 
 
 def export_json(results: list[dict], path: str):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     console.print(f"[green]Results saved to {path}[/]")
 
@@ -53,7 +52,7 @@ def export_csv(results: list[dict], path: str):
         return
     has_http = any(r.get("http_status") is not None or r.get("https_status") is not None for r in results)
     has_ports = any(r.get("open_ports") for r in results)
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         headers = ["subdomain", "ip"]
         if has_http:
@@ -73,7 +72,7 @@ def export_csv(results: list[dict], path: str):
 
 
 def export_txt(results: list[dict], path: str):
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         for r in results:
             ips = ", ".join(r.get("ips", []))
             http = r.get("http_status") or ""
@@ -87,7 +86,7 @@ def export_txt(results: list[dict], path: str):
     console.print(f"[green]Results saved to {path}[/]")
 
 
-def export_results(results: list[dict], path: Optional[str] = None, fmt: Optional[str] = None):
+def export_results(results: list[dict], path: str | None = None, fmt: str | None = None):
     if path is None:
         print_results(results)
         return

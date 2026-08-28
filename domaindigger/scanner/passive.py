@@ -1,23 +1,20 @@
 import json
 import re
 import time
-import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
 import requests
 
 _HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
-
-def _session():
-    s = requests.Session()
-    s.headers.update(_HEADERS)
-    return s
+_SESSION = requests.Session()
+_SESSION.headers.update(_HEADERS)
 
 
 def _get(url: str, timeout: int = 20, retries: int = 1):
     for attempt in range(retries + 1):
         try:
-            r = _session().get(url, timeout=timeout)
+            r = _SESSION.get(url, timeout=timeout)
             if r.status_code == 429:
                 if attempt < retries:
                     time.sleep(1)

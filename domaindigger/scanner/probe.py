@@ -1,12 +1,18 @@
-import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import requests
+
+_SESSION = requests.Session()
+_SESSION.headers.update({"User-Agent": "Mozilla/5.0"})
+_SESSION.max_redirects = 5
 
 
 def _check(subdomain: str, timeout: int = 5) -> dict:
     result = {"subdomain": subdomain, "http_status": None, "https_status": None, "alive": False}
     for proto in ("http", "https"):
         try:
-            r = requests.get(f"{proto}://{subdomain}", timeout=timeout, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
+            with _SESSION.get(f"{proto}://{subdomain}", timeout=timeout, stream=True) as r:
+                next(r.iter_content(256), None)
             result[f"{proto}_status"] = r.status_code
             result["alive"] = True
         except Exception:

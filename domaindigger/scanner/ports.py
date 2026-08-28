@@ -1,6 +1,5 @@
 import socket
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Optional
 
 TOP_PORTS = [
     21, 22, 23, 25, 53, 80, 110, 111, 135, 139, 143,
@@ -22,7 +21,7 @@ def _scan(ip: str, port: int, timeout: int = 3) -> bool:
 
 def scan_batch(
     ips: list[str],
-    ports: Optional[list[int]] = None,
+    ports: list[int] | None = None,
     threads: int = 20,
     timeout: int = 3,
     on_progress=None,
@@ -35,7 +34,7 @@ def scan_batch(
     def track(fut):
         done[0] += 1
         if on_progress:
-            on_progress(done[0], len(tasks))
+            on_progress(done[0])
 
     with ThreadPoolExecutor(max_workers=threads) as pool:
         fut = {pool.submit(_scan, ip, port, timeout): (ip, port) for ip, port in tasks}

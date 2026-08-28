@@ -19,8 +19,24 @@ dependencies = [
     "dnspython>=2.6"
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
 [project.scripts]
 domaindigger = "domaindigger.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["domaindigger*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
