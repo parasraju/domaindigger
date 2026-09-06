@@ -84,12 +84,13 @@ def urlscan(domain: str):
     data, err = _get_json(f"https://urlscan.io/api/v1/search/?q=domain:{domain}&size=100")
     if err:
         return set(), err
+    if not isinstance(data, dict) or not data:
+        return set(), "unexpected response"
     subs = set()
-    if "results" in data:
-        for r in data["results"]:
-            dom = r.get("page", {}).get("domain", "")
-            if dom.endswith("." + domain):
-                subs.add(dom.lower())
+    for r in data.get("results", []):
+        dom = r.get("page", {}).get("domain", "")
+        if dom.endswith("." + domain):
+            subs.add(dom.lower())
     return subs, None
 
 
