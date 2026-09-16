@@ -1,8 +1,4 @@
 <div align="center">
-  <pre>
-
-  </pre>
-  <p><strong>made by Paras</strong></p>
   <p>
     <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat&logo=python">
     <img src="https://img.shields.io/badge/license-MIT-brightgreen">
