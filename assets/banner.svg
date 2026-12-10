@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-label="domaindigger">
+  <rect width="760" height="180" rx="16" fill="#0c1210"/>
+  <rect width="8" height="180" fill="#39FF14"/>
+  <text x="384" y="86" text-anchor="middle" fill="#39FF14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700" letter-spacing="3">domaindigger</text>
+  <text x="384" y="126" text-anchor="middle" fill="#9aa8a0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Domain reconnaissance made simple</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="556" viewBox="0 0 620 556" role="img" aria-label="domaindigger example.com --no-banner">
+  <rect width="620" height="556" rx="12" fill="#0c1210"/>
+  <circle cx="22" cy="22" r="5" fill="#f07178"/>
+  <circle cx="40" cy="22" r="5" fill="#ffcc66"/>
+  <circle cx="58" cy="22" r="5" fill="#39FF14"/>
+    <text x="22" y="68" fill="#39FF14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">$ domaindigger example.com --no-banner</text>
+  <text x="22" y="90" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15"> </text>
+  <text x="22" y="112" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">[*] Passive reconnaissance...</text>
+  <text x="22" y="134" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">  + HackerTarget: 1</text>
+  <text x="22" y="156" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">  - crt.sh (HTTP 502; HTTP 502): 0</text>
+  <text x="22" y="178" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">  + RapidDNS: 1</text>
+  <text x="22" y="200" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">  - URLScan: 0</text>
+  <text x="22" y="222" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">  Total: 2</text>
+  <text x="22" y="244" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15"> </text>
+  <text x="22" y="266" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">[*] Resolving 2 subdomains...</text>
+  <text x="22" y="288" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">Resolving... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+  <text x="22" y="310" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15"> </text>
+  <text x="22" y="332" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15"> </text>
+  <text x="22" y="354" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">               Discovered Subdomains               </text>
+  <text x="22" y="376" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓</text>
+  <text x="22" y="398" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">┃ Subdomain       ┃ IP                            ┃</text>
+  <text x="22" y="420" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩</text>
+  <text x="22" y="442" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">│ www.example.com │ 172.66.147.243, 104.20.23.154 │</text>
+  <text x="22" y="464" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">└─────────────────┴───────────────────────────────┘</text>
+  <text x="22" y="486" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15"> </text>
+  <text x="22" y="508" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">Done. 1 subdomains found</text>
+  <text x="22" y="530" fill="#d7e2dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="15">Sources: HackerTarget, crt.sh, RapidDNS, URLScan</text>
+</svg>
