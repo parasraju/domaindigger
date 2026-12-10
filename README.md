@@ -1,65 +1,75 @@
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat&logo=python">
-    <img src="https://img.shields.io/badge/license-MIT-brightgreen">
-  </p>
-  <p>
-    <a href="#-install"><img src="https://img.shields.io/badge/%E2%9A%A1-Install-7c3aed?style=for-the-badge"></a>
-    <a href="#-usage"><img src="https://img.shields.io/badge/%F0%9F%93%9A-Usage-2563eb?style=for-the-badge"></a>
-    <a href="#-sources"><img src="https://img.shields.io/badge/%F0%9F%94%8D-Sources-0d9488?style=for-the-badge"></a>
-    <a href="#-how-it-works"><img src="https://img.shields.io/badge/%F0%9F%8F%97-How%20It%20Works-475569?style=for-the-badge"></a>
-  </p>
-</div>
+<h1 align="center">
+  <img src="assets/banner.svg" alt="domaindigger" width="720">
+</h1>
 
----
+<p align="center">Domain reconnaissance made simple.</p>
 
-##  Install
+<p align="center">
+  <img alt="Python 3.10 or newer" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Language: Python" src="https://img.shields.io/badge/language-Python-3776AB">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-brightgreen">
+</p>
+
+## Why
+
+domaindigger collects subdomains from crt.sh, RapidDNS, URLScan, and HackerTarget, then resolves the names that return DNS records. Add DNS brute-force, HTTP probes, or a port scan when you need them.
+
+<p align="center">
+  <img src="assets/demo.svg" alt="Terminal output from domaindigger example.com --no-banner" width="620">
+</p>
+
+<p align="center">Passive scan of example.com.</p>
+
+## Install
+
+Python 3.10 or newer is required. `pip install .` also installs rich, pyfiglet, requests, and dnspython.
 
 ```bash
-pip install rich requests dnspython pyfiglet
-
-# clone and install
-git clone https://github.com/paras/domaindigger.git
+git clone https://github.com/parasraju/domaindigger.git
 cd domaindigger
 pip install .
 ```
 
-##  Usage
+## Usage
+
+Run a passive scan:
 
 ```bash
-domaindigger hackerone.com
+domaindigger example.com
 ```
 
-### Flags
+These flags match `domaindigger --help`.
 
 | Flag | Description |
-|---|---|
-| `-p` |  Probe HTTP/HTTPS and show status codes |
-| `-d` |  Enable DNS brute-force |
-| `-w <file>` |  Custom wordlist (implies `-d`) |
-| `-t <n>` |     Threads (default: 20) |
-| `-o <file>` |  Save results (.json / .csv / .txt) |
-| `-f <fmt>` |   Force format: json, csv, txt |
+| --- | --- |
+| `-d`, `--bruteforce` | Enable DNS brute-force |
+| `-w`, `--wordlist` | Custom wordlist for brute-force |
+| `-p`, `--http-probe` | Probe HTTP/HTTPS endpoints |
+| `-P`, `--port-scan` | Scan open ports on discovered IPs |
+| `-t`, `--threads` | Threads (default: 20) |
+| `-o`, `--output` | Output file path |
+| `-f`, `--format` | `json`, `csv`, or `txt` |
+| `--no-banner` | Skip the banner |
 
-### Examples
+Passing `-w` runs brute-force even without `-d`.
 
 ```bash
-# quick passive scan
-domaindigger example.com
-
-# passive + brute-force
 domaindigger example.com -d
-
-# passive scan + HTTP probe
 domaindigger example.com -p
-
-# passive + brute-force
-domaindigger example.com -d
-
-# custom wordlist, 50 threads
-domaindigger example.com -w big.txt -t 50 
+domaindigger example.com -P
+domaindigger example.com -w wordlist.txt -t 50
+domaindigger example.com -o results.json -f json
 ```
 
-## 📄 License
+## Features
+
+- Collect subdomains from crt.sh, RapidDNS, URLScan, and HackerTarget.
+- Resolve discovered names and print the ones with DNS records.
+- Brute-force DNS with the built-in wordlist, or with `-w`.
+- Probe HTTP and HTTPS status codes with `-p`.
+- Scan common TCP ports on discovered IPs with `-P`.
+- Write JSON, CSV, or text with `-o` and `-f`.
+
+## License
 
 MIT
