@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Python 3.10 or newer" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
   <img alt="Language: Python" src="https://img.shields.io/badge/language-Python-3776AB">
-  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-brightgreen">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/parasraju/domaindigger"></a>
 </p>
 
 ## Why
@@ -72,4 +72,4 @@ domaindigger example.com -o results.json -f json
 
 ## License
 
-MIT
+[MIT License](LICENSE).
